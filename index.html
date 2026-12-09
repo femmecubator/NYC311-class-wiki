@@ -4,203 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NYC 311 Chat Assistant Project Wiki</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-        }
-
-        .shell {
-            max-width: 1300px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 16px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            min-height: calc(100vh - 40px);
-        }
-
-        header {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-            color: white;
-            padding: 40px;
-            text-align: center;
-            flex-shrink: 0;
-        }
-        header h1 { font-size: 2.5em; margin-bottom: 10px; font-weight: 700; }
-        header p  { font-size: 1.2em; opacity: 0.9; color: white; }
-
-        .body-layout { display: flex; flex: 1; }
-
-        /* SIDEBAR */
-        .sidebar {
-            width: 240px;
-            flex-shrink: 0;
-            background: #1e3c72;
-            display: flex;
-            flex-direction: column;
-            padding: 24px 0;
-        }
-        .sidebar-label {
-            color: rgba(255,255,255,0.4);
-            font-size: 0.7em;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            padding: 0 24px 10px;
-        }
-        .nav-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 13px 24px;
-            cursor: pointer;
-            border: none;
-            background: transparent;
-            text-align: left;
-            width: 100%;
-            color: rgba(255,255,255,0.65);
-            font-size: 0.95em;
-            font-weight: 500;
-            border-left: 3px solid transparent;
-            transition: all 0.2s;
-        }
-        .nav-item:hover { background: rgba(255,255,255,0.08); color: white; }
-        .nav-item.active { background: rgba(255,255,255,0.12); color: white; border-left-color: #667eea; }
-        .nav-icon {
-            width: 32px; height: 32px; border-radius: 8px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1em; flex-shrink: 0;
-            background: rgba(255,255,255,0.1);
-        }
-        .nav-item.active .nav-icon { background: #667eea; }
-        .nav-text { line-height: 1.3; }
-        .nav-sub { font-size: 0.75em; opacity: 0.6; display: block; }
-        .sidebar-divider { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 14px 24px; }
-
-        /* MAIN */
-        .main { flex: 1; overflow-y: auto; }
-        .page { display: none; padding: 40px 48px; }
-        .page.active { display: block; animation: fadeIn 0.3s ease; }
-        .placeholder-page { padding: 0; }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateX(8px); }
-            to   { opacity: 1; transform: translateX(0); }
-        }
-
-        /* HOME */
-        .home-hero { padding: 60px 50px 30px; border-bottom: 1px solid #eee; }
-        .home-hero h2 { font-size: 2em; color: #1e3c72; margin-bottom: 10px; }
-        .home-hero p  { color: #6c757d; font-size: 1.05em; }
-        .artifact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-            gap: 20px;
-            padding: 36px 50px;
-        }
-        .artifact-card {
-            border: 1.5px solid #e9ecef; border-radius: 12px;
-            padding: 24px; cursor: pointer; transition: all 0.2s;
-        }
-        .artifact-card:hover { border-color: #667eea; box-shadow: 0 4px 20px rgba(102,126,234,0.15); transform: translateY(-2px); }
-        .card-icon {
-            width: 48px; height: 48px; border-radius: 12px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.4em; margin-bottom: 16px;
-            color: white; font-weight: 700;
-        }
-        .artifact-card h3 { font-size: 1em; font-weight: 700; color: #1e3c72; margin-bottom: 6px; }
-        .artifact-card p  { font-size: 0.88em; color: #6c757d; line-height: 1.5; }
-        .card-tag {
-            display: inline-block; margin-top: 14px; padding: 3px 10px;
-            background: #f0f2ff; color: #667eea;
-            font-size: 0.78em; font-weight: 600; border-radius: 20px;
-        }
-
-        /* PLACEHOLDER PAGES */
-        .placeholder-page h2 { font-size: 2em; color: #1e3c72; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 3px solid #667eea; }
-        .placeholder-page > p { color: #6c757d; margin-top: 20px; font-size: 1.05em; }
-        .empty-state { margin-top: 50px; display: flex; flex-direction: column; align-items: center; gap: 14px; color: #adb5bd; }
-        .empty-icon { font-size: 3em; }
-        .empty-state p { font-size: 1em; margin: 0; }
-
-        /* ARTIFACT 1 INNER TABS */
-        .inner-tabs {
-            display: flex; flex-wrap: wrap;
-            background: #f8f9fa; border-bottom: 2px solid #dee2e6;
-            padding: 0 20px; overflow-x: auto;
-            position: sticky; top: 0; z-index: 10;
-        }
-        .inner-tab {
-            padding: 14px 20px; cursor: pointer; border: none;
-            background: transparent; font-size: 0.88em; font-weight: 600;
-            color: #495057; border-bottom: 3px solid transparent;
-            transition: all 0.2s; white-space: nowrap;
-            text-decoration: none; display: inline-block;
-        }
-        .inner-tab:hover { background: rgba(102,126,234,0.08); color: #667eea; }
-        .inner-tab.active { color: #667eea; border-bottom-color: #667eea; background: white; }
-
-        .inner-section { display: none; padding: 36px 40px; }
-        .inner-section.active { display: block; animation: fadeIn 0.3s ease; }
-
-        /* CONTENT STYLES */
-        h2.sec { color: #1e3c72; font-size: 1.85em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #667eea; }
-        h3 { color: #2a5298; font-size: 1.35em; margin: 26px 0 12px; }
-        h4 { color: #495057; font-size: 1.1em; margin: 16px 0 8px; }
-        p  { margin-bottom: 13px; color: #495057; line-height: 1.7; }
-        ul, ol { margin: 10px 0 10px 26px; color: #495057; }
-        li { margin-bottom: 6px; }
-
-        .card { background: #f8f9fa; padding: 18px; border-radius: 8px; margin: 16px 0; border-left: 4px solid #667eea; }
-
-        .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin: 16px 0; }
-        .metric-card { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
-        .metric-card h4 { color: white; margin: 0 0 8px; font-size: 0.9em; opacity: 0.9; }
-        .metric-card .value { font-size: 1.85em; font-weight: 700; margin-bottom: 4px; }
-        .metric-card p { color: rgba(255,255,255,0.85); font-size: 0.82em; margin: 0; }
-
-        .code-block { margin: 16px 0; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; overflow: hidden; }
-        .code-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #e9ecef; border-bottom: 1px solid #dee2e6; }
-        .code-label { font-weight: 600; color: #495057; font-size: 0.86em; }
-        .copy-btn { padding: 5px 11px; background: #667eea; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 0.8em; font-weight: 600; display: flex; align-items: center; gap: 5px; transition: all 0.2s; }
-        .copy-btn:hover { background: #5568d3; }
-        .copy-btn.copied { background: #28a745; }
-        .copy-icon { width: 13px; height: 13px; }
-        pre { margin: 0; padding: 16px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 0.87em; line-height: 1.55; color: #212529; }
-
-        table { width: 100%; border-collapse: collapse; margin: 16px 0; }
-        th, td { padding: 11px; text-align: left; border-bottom: 1px solid #dee2e6; }
-        th { background: #f8f9fa; font-weight: 700; color: #1e3c72; }
-        tr:hover { background: #f8f9fa; }
-
-        .flow-diagram { background: white; border: 2px solid #dee2e6; border-radius: 8px; padding: 18px; margin: 16px 0; }
-        .step { display: flex; align-items: flex-start; margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px dashed #dee2e6; }
-        .step:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-        .step-number { background: #667eea; color: white; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; margin-right: 16px; }
-        .step-content { flex: 1; }
-        .step-title { font-weight: 700; color: #1e3c72; margin-bottom: 8px; font-size: 1.02em; }
-
-        footer { background: #f8f9fa; padding: 24px 30px; text-align: center; border-top: 1px solid #dee2e6; color: #6c757d; font-size: 0.9em; flex-shrink: 0; }
-
-        @media (max-width: 768px) {
-            .body-layout { flex-direction: column; }
-            .sidebar { width: 100%; flex-direction: row; flex-wrap: wrap; padding: 8px 0; }
-            .sidebar-label, .sidebar-divider { display: none; }
-            .nav-item { padding: 8px 14px; font-size: 0.82em; }
-            .nav-sub { display: none; }
-            .home-hero, .artifact-grid, .placeholder-page { padding: 0; }
-            .page { padding: 24px; }
-            .inner-section { padding: 20px; }
-        }
-    </style>
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 <div class="shell">
@@ -294,8 +98,8 @@
             <div id="artifact1" class="page" style="padding:0;">
                 <div class="inner-tabs">
                     <a href="#pb-purpose" class="inner-tab active" onclick="document.querySelectorAll('#artifact1 .inner-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">Purpose</a>
-                    <a href="#pb-usecase" class="inner-tab" onclick="document.querySelectorAll('#artifact1 .inner-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">Use Case</a>
-                    <a href="#pb-entry" class="inner-tab" onclick="document.querySelectorAll('#artifact1 .inner-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">Entry Points</a>
+                    <a href="#pb-usecase" class="inner-tab" onclick="document.querySelectorAll('#artifact1 .inner-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">Project Details</a>
+                    <a href="#pb-entry" class="inner-tab" onclick="document.querySelectorAll('#artifact1 .inner-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">Tone &amp; Voice</a>
                     <a href="#pb-intents" class="inner-tab" onclick="document.querySelectorAll('#artifact1 .inner-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">User Intents</a>
                     <a href="#pb-responses" class="inner-tab" onclick="document.querySelectorAll('#artifact1 .inner-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">Bot Responses</a>
                     <a href="#pb-happypath" class="inner-tab" onclick="document.querySelectorAll('#artifact1 .inner-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">Happy Path</a>
@@ -328,21 +132,61 @@ Primary Users
                         </section>
 
                         <section id="pb-usecase" style="margin-top:52px;">
-                            <h2 class="sec" style="font-size:1.5em; border-bottom:2px solid #e9ecef; padding-bottom:10px; margin-bottom:20px;">2. Use Case</h2>
-                            <h3 style="margin:20px 0 10px; color:#1e3c72;">Deployment Channels</h3>
-                            <p><strong>NYC 311 Mobile App</strong> — Primary integration within existing app. <strong>NYC.gov/311 Website</strong> — Embedded chat widget on the 311 portal. <strong>SMS/Text</strong> — Text-based access via existing 311 SMS number. <strong>Smart City Kiosks</strong> — Touch-enabled interface at LinkNYC kiosks.</p>
-                            <h3 style="margin:20px 0 10px; color:#1e3c72;">Context &amp; Value</h3>
-                            <p>The chatbot provides 24/7 access to 311 services, reducing wait times for phone support and making it easier for residents to report issues in multiple languages. It guides users through the reporting process with contextual questions, validates information in real-time, and provides immediate confirmation and tracking numbers.</p>
+                            <h2 class="sec" style="font-size:1.5em; border-bottom:2px solid #e9ecef; padding-bottom:10px; margin-bottom:20px;">2. Project Details</h2>
+
+                            <h3 style="margin:20px 0 10px; color:#1e3c72;">The Problem &amp; Opportunity</h3>
+                            <p style="font-weight:600; color:#1e3c72; margin-bottom:8px;">Why 311 Needs AI</p>
+                            <ul>
+                                <li>Call volume overload created long wait times for millions of residents annually</li>
+                                <li>Limited overnight staffing reduces accessibility for non-traditional work schedules</li>
+                                <li>Language barriers persist despite 200+ languages spoken across NYC</li>
+                                <li>High operational costs strain the city budget while demand continues to grow</li>
+                            </ul>
+
+                            <h3 style="margin:28px 0 10px; color:#1e3c72;">Why the Previous Chatbot Failed</h3>
+                            <p style="font-weight:600; color:#b71c1c; margin-bottom:8px;">Fatal Flaw: Illegal Advice</p>
+                            <p>The MyCity chatbot gave advice that violated NYC law:</p>
+                            <ul>
+                                <li>Told employers they could take workers' tips (illegal wage theft)</li>
+                                <li>Said businesses could operate cashless (banned by 2020 NYC law)</li>
+                                <li>Could recite laws correctly but consistently misinterpreted their meaning</li>
+                            </ul>
+                            <p style="font-weight:600; color:#1e3c72; margin:16px 0 8px;">Root Cause</p>
+                            <ul>
+                                <li>No verification system to check responses against authoritative legal sources</li>
+                                <li>Inadequate testing — no adversarial probing or legal expert review before launch</li>
+                                <li>No governance framework — unclear who was accountable for harmful advice</li>
+                                <li>Limited scope with poor integration into city systems</li>
+                                <li>No continuous monitoring to catch errors after deployment</li>
+                            </ul>
+
+                            <h3 style="margin:28px 0 10px; color:#1e3c72;">Conclusions</h3>
                         </section>
 
                         <section id="pb-entry" style="margin-top:52px;">
-                            <h2 class="sec" style="font-size:1.5em; border-bottom:2px solid #e9ecef; padding-bottom:10px; margin-bottom:20px;">3. Entry Points</h2>
-                            <h3 style="margin:20px 0 10px; color:#1e3c72;">Digital Channels</h3>
-                            <p>Direct access through NYC 311 app home screen ("Chat with 311" button), website chat bubble on nyc.gov/311, SMS keyword trigger (text "HELP" to 311-NYC), and voice assistant integration ("Alexa, open NYC 311").</p>
-                            <h3 style="margin:20px 0 10px; color:#1e3c72;">Referrals &amp; Links</h3>
-                            <p>Social media campaigns with direct chat links, email notifications with "Check Status" chat links, and community board websites and local blogs.</p>
-                            <h3 style="margin:20px 0 10px; color:#1e3c72;">Physical Materials</h3>
-                            <p>QR codes on street furniture and public spaces, QR codes on 311 mailers and flyers, signage at city service centers, and printed on utility bills and city communications.</p>
+                            <h2 class="sec" style="font-size:1.5em; border-bottom:2px solid #e9ecef; padding-bottom:10px; margin-bottom:20px;">3. Tone &amp; Voice</h2>
+
+                            <h3 style="margin:20px 0 10px; color:#1e3c72;">Tone &amp; Voice</h3>
+                            <ul>
+                                <li><strong>Clear:</strong> Straightforward language, no jargon, no filler phrases</li>
+                                <li><strong>Direct:</strong> Gets to the point without small talk or preamble</li>
+                                <li><strong>Neutral:</strong> Does not express enthusiasm, warmth, or emotional language</li>
+                                <li><strong>Consistent:</strong> Identical tone for every user, every issue, every time</li>
+                                <li><strong>Respectful:</strong> Treats all residents with equal courtesy regardless of how they write</li>
+                            </ul>
+
+                            <h3 style="margin:28px 0 10px; color:#1e3c72;">What It Is Not</h3>
+                            <p>Humanized language that simulates feeling — phrases like "I'm so sorry to hear that" or "Great question!" — is deliberately excluded. Simulated empathy can create false trust and lead users to accept incorrect information. Empathy is expressed through action: routing the right resources quickly, not through performative language.</p>
+                            <p>The bot is also not opinionated, over-reassuring, humorous, or deferential. It communicates what is known, not what is hoped.</p>
+
+                            <h3 style="margin:28px 0 10px; color:#1e3c72;">Responsible AI Alignment</h3>
+                            <ul>
+                                <li><strong>Transparency:</strong> Discloses AI identity upfront; cites sources for every factual claim; flags uncertainty rather than guessing</li>
+                                <li><strong>Fairness:</strong> Applies the same tone and quality of response to all users; bias is monitored through quarterly interactions audits</li>
+                                <li><strong>Accountability:</strong> All responses are logged and subject to human review; a human agent is always accessible</li>
+                                <li><strong>Privacy:</strong> Collects only the minimum data needed; users are informed their session is logged for quality assurance</li>
+                                <li><strong>Safety:</strong> Hard-coded rules override all other logic — emergencies route immediately to 911 with no exception</li>
+                            </ul>
                         </section>
 
                         <section id="pb-intents" style="margin-top:52px;">
@@ -907,21 +751,15 @@ Before finalizing, ensure:
                             <p style="color:#6c757d; font-size:0.88em;">Version 1.0.0 — Feb 2026</p>
                             <span class="card-tag" style="background:#fff8e1;color:#e09000;">↗ Open in Google Docs</span>
                         </div>
-                        <div class="artifact-card" onclick="window.open('https://docs.google.com/document/d/14RVJ3SOEMhwD9h7Gn03yU14On9yiB2aHzTk6--TXKRQ/edit?usp=drive_web&ouid=115820712196502129220','_blank')">
-                            <div class="card-icon" style="background:linear-gradient(135deg,#43c6ac,#191654);">📚</div>
-                            <h3>Prompt Library</h3>
-                            <p style="color:#6c757d; font-size:0.88em;">Version 1.0.0 — Feb 2026</p>
-                            <span class="card-tag" style="background:#f0fff4;color:#28a745;">↗ Open in Google Docs</span>
-                        </div>
-                        <div class="artifact-card" onclick="window.open('https://drive.google.com/drive/folders/1ZGMkFZ-Ls8A1lpnzVIyjow1mVTI-EbFI','_blank')">
+                        <div class="artifact-card" onclick="window.open('https://docs.google.com/document/d/1xc3tM5BG5G-O0zDMMd7d0xwZs51T148yzpuCr-DzJLI/edit?tab=t.b2hdwgvraigx','_blank')">
                             <div class="card-icon" style="background:linear-gradient(135deg,#6a11cb,#2575fc);">🎙️</div>
                             <h3>VUI Foundations</h3>
                             <p style="color:#6c757d; font-size:0.88em;">Version 1.0.0 — Feb 2026</p>
-                            <span class="card-tag" style="background:#f0f0ff;color:#6a11cb;">↗ Open in Google Drive</span>
+                            <span class="card-tag" style="background:#f0f0ff;color:#6a11cb;">↗ Open in Google Docs</span>
                         </div>
-                        <div class="artifact-card" onclick="window.open('https://docs.google.com/document/d/1ZBuufGxe0NXBbV40lkhQxEL3y_-s1qVweqr3f8Z-txw/edit?usp=drive_link','_blank')">
+                        <div class="artifact-card" onclick="window.open('https://docs.google.com/document/d/1CB0rmsP8_KbW_xn0MQFzgKnN-g0zJHJ0/edit?rtpof=true','_blank')">
                             <div class="card-icon" style="background:linear-gradient(135deg,#11998e,#38ef7d);">💬</div>
-                            <h3>Dialogue Defaults</h3>
+                            <h3>Dialogue Presets</h3>
                             <p style="color:#6c757d; font-size:0.88em;">Version 1.0.0 — Feb 2026</p>
                             <span class="card-tag" style="background:#f0fff8;color:#11998e;">↗ Open in Google Docs</span>
                         </div>
@@ -941,7 +779,7 @@ Before finalizing, ensure:
                             <p style="color:#6c757d; font-size:0.88em;">Background research and findings</p>
                             <span class="card-tag" style="background:#f0fff8;color:#1a8a5a;">↗ Open in Google Docs</span>
                         </div>
-                        <div class="artifact-card" onclick="window.open('https://docs.google.com/document/d/1sUIkWhJcTlou1YsOMgEulXf6WRRQZM6ekNtj786dIYY/edit?tab=t.v5bn466e9a2v','_blank')">
+                        <div class="artifact-card" onclick="window.open('https://docs.google.com/document/d/1Ws5FUxBd_U7CAEmCCLpgesM6MZYOeWKnQTDslB8fSvg/edit?tab=t.ewl92rrlvqo0','_blank')">
                             <div class="card-icon" style="background:linear-gradient(135deg,#667eea,#764ba2);">🤖</div>
                             <h3>Bot Persona</h3>
                             <p style="color:#6c757d; font-size:0.88em;">Character and personality definition</p>
@@ -952,6 +790,12 @@ Before finalizing, ensure:
                             <h3>Sample Dialogue</h3>
                             <p style="color:#6c757d; font-size:0.88em;">Example conversation flows and scripts</p>
                             <span class="card-tag" style="background:#fff8e1;color:#e09000;">↗ Open in Google Docs</span>
+                        </div>
+                        <div class="artifact-card" onclick="window.open('https://docs.google.com/document/d/15qW9F3bwUZaOoyhmhcbqBkVyUqxuWK4_t4w8FxN9jyM/edit?tab=t.ireyenpzphqo#heading=h.haw3ai9dv0do','_blank')">
+                            <div class="card-icon" style="background:linear-gradient(135deg,#2575fc,#6a11cb);">🎨</div>
+                            <h3>Design Canvas Prompts</h3>
+                            <p style="color:#6c757d; font-size:0.88em;">Prompts for the Design Canvas workshop activity</p>
+                            <span class="card-tag" style="background:#f0f0ff;color:#2575fc;">↗ Open in Google Docs</span>
                         </div>
                     </div>
                 </div>
@@ -964,11 +808,11 @@ Before finalizing, ensure:
                     <p>Access all workshop resources below.</p>
                     <div style="margin-top: 28px; display: flex; flex-direction: column; gap: 14px; max-width: 520px;">
 
-                        <div class="artifact-card" onclick="window.open('https://docs.google.com/document/d/1cN4NxU5dLEVbTyQSf0y3PHhix3dY_2bA03a-nfXmMr4/edit?tab=t.kk92q8lf4ewt','_blank')" style="display:flex; align-items:center; gap:16px; padding:18px 20px;">
+                        <div class="artifact-card" onclick="window.open('https://drive.google.com/drive/folders/1HBTwGIwHyY4MGJIv2MOxwnFKwJEBuQ2F','_blank')" style="display:flex; align-items:center; gap:16px; padding:18px 20px;">
                             <div class="card-icon" style="background:linear-gradient(135deg,#667eea,#764ba2); width:42px; height:42px; border-radius:10px; flex-shrink:0; font-size:1.2em;">📝</div>
                             <div style="flex:1;">
                                 <h3 style="font-size:0.97em; margin:0 0 3px; color:#1e3c72;">Exercise Files</h3>
-                                <p style="font-size:0.82em; color:#6c757d; margin:0;">Google Docs</p>
+                                <p style="font-size:0.82em; color:#6c757d; margin:0;">Google Drive</p>
                             </div>
                             <span style="color:#adb5bd; font-size:1em;">↗</span>
                         </div>
@@ -982,10 +826,10 @@ Before finalizing, ensure:
                             <span style="color:#adb5bd; font-size:1em;">↗</span>
                         </div>
 
-                        <div class="artifact-card" onclick="window.open('https://drive.google.com/drive/folders/1NRYiFBs6sHQbyq7MvyUGJQwWddmADXeO?usp=drive_link','_blank')" style="display:flex; align-items:center; gap:16px; padding:18px 20px;">
-                            <div class="card-icon" style="background:linear-gradient(135deg,#ee0979,#ff6a00); width:42px; height:42px; border-radius:10px; flex-shrink:0; font-size:1.2em;">🎬</div>
+                        <div class="artifact-card" onclick="window.open('https://drive.google.com/drive/folders/1BE77_iZhWtKVYztJqezaGjtS0rmZ-uV7','_blank')" style="display:flex; align-items:center; gap:16px; padding:18px 20px;">
+                            <div class="card-icon" style="background:linear-gradient(135deg,#ee0979,#ff6a00); width:42px; height:42px; border-radius:10px; flex-shrink:0; font-size:1.2em;">🤖</div>
                             <div style="flex:1;">
-                                <h3 style="font-size:0.97em; margin:0 0 3px; color:#1e3c72;">Videos</h3>
+                                <h3 style="font-size:0.97em; margin:0 0 3px; color:#1e3c72;">Voiceflow Assets</h3>
                                 <p style="font-size:0.82em; color:#6c757d; margin:0;">Google Drive</p>
                             </div>
                             <span style="color:#adb5bd; font-size:1em;">↗</span>
@@ -1011,62 +855,11 @@ Before finalizing, ensure:
     </div><!-- /body-layout -->
 
     <footer>
-        <p><strong>NYC 311 Chat Assistant Project Wiki</strong> &nbsp;·&nbsp; <span style="font-family: monospace; background: #e9ecef; padding: 2px 8px; border-radius: 4px; font-size: 0.85em;">v2.8.1</span></p>
+        <p><strong>NYC 311 Chat Assistant Project Wiki</strong> &nbsp;·&nbsp; <span style="font-family: monospace; background: #e9ecef; padding: 2px 8px; border-radius: 4px; font-size: 0.85em;">v2.11.0</span></p>
     </footer>
 
 </div><!-- /shell -->
 
-<script>
-    // Map inner section IDs to their page
-    const innerSections = ['overview','usecase','entrypoints','intents','responses','happypath','edgecases','questions','resources'];
-
-    function showPage(pageId, triggerEl) {
-        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-        document.getElementById(pageId).classList.add('active');
-        if (triggerEl) triggerEl.classList.add('active');
-        document.querySelector('.main').scrollTop = 0;
-    }
-
-    function navTo(pageId) {
-        // find the sidebar button for this page and activate it
-        const btns = document.querySelectorAll('.nav-item');
-        let found = null;
-        btns.forEach(b => {
-            if (b.getAttribute('onclick') && b.getAttribute('onclick').includes("'" + pageId + "'")) found = b;
-        });
-        showPage(pageId, found);
-    }
-
-    function showInner2(sectionId, triggerEl) {
-        const a2 = document.getElementById('pageA');
-        a2.querySelectorAll('.inner-section').forEach(s => s.classList.remove('active'));
-        a2.querySelectorAll('.inner-tab').forEach(t => t.classList.remove('active'));
-        document.getElementById(sectionId).classList.add('active');
-        triggerEl.classList.add('active');
-        document.querySelector('.main').scrollTop = 0;
-    }
-
-    function showInner(sectionId, triggerEl) {
-        innerSections.forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.classList.remove('active');
-        });
-        document.querySelectorAll('.inner-tab').forEach(t => t.classList.remove('active'));
-        document.getElementById(sectionId).classList.add('active');
-        triggerEl.classList.add('active');
-        document.querySelector('.main').scrollTop = 0;
-    }
-
-    function copyCode(button) {
-        const pre = button.closest('.code-block').querySelector('pre');
-        navigator.clipboard.writeText(pre.textContent).then(() => {
-            const orig = button.innerHTML;
-            button.innerHTML = `<svg class="copy-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Copied!`;
-            button.classList.add('copied');
-            setTimeout(() => { button.innerHTML = orig; button.classList.remove('copied'); }, 2000);
-        });
-    }
-</script>
+<script src="js/main.js"></script>
 </body>
 </html>
