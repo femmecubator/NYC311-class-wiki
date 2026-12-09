@@ -3,15 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NYC 311 Chat Assistant Project Wiki</title>
+    <title>NYC 311 Chat Design Builder Wiki</title>
+    <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 <div class="shell">
 
     <header>
-        <h1>🗽 NYC 311 Chat Assistant Project Wiki</h1>
-        <p>An opencivic.tech project by Femmecubator</p>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Switch theme">🌙</button>
+        <img class="brand-logo" src="img/opencivic-logo.svg" alt="Open Civic Tech" width="268" height="41">
     </header>
 
     <div class="body-layout">
@@ -60,10 +61,11 @@
             <!-- HOME -->
             <div id="home" class="page active">
                 <div class="home-hero">
+                    <h1>🗽 NYC 311 Chat Design Builder Wiki</h1>
                     <h2>Project Workspace</h2>
-                    <p style="font-weight:700; color:#1e3c72; margin-bottom:6px;">What is this wiki for?</p>
+                    <p style="font-weight:700; color:var(--heading); margin-bottom:6px;">What is this wiki for?</p>
                     <p>This wiki serves as a resource space and companion document for the Conversational AI design sprint hosted by Femmecubator and Superbloom Design.</p>
-                    <p style="font-weight:700; color:#1e3c72; margin-top:20px; margin-bottom:6px;">What You'll Learn:</p>
+                    <p style="font-weight:700; color:var(--heading); margin-top:20px; margin-bottom:6px;">What You'll Learn:</p>
                     <p>In this beginner-friendly course, you'll get an introduction on Voice UX research and design methods, and practice deploying the bot through Voiceflow. Workshop facilitators will host activities while working through building the NYC 311 Chat AI Assistant sandbox, an educational initiative within the <a href="https://opencivic.tech/" target="_blank" style="color:#667eea; font-weight:600; text-decoration:none;">Open Civic Tech Project</a>.</p>
                 </div>
                 <div class="artifact-grid">
@@ -77,19 +79,19 @@
                         <div class="card-icon" style="background:linear-gradient(135deg,#43c6ac,#191654);">📚</div>
                         <h3>Artifact 2 — Design Canvas</h3>
                         <p>Contains example prompts that participants can use during the workshop.</p>
-                        <span class="card-tag" style="background:#f0fff4;color:#28a745;">Workshop Resource</span>
+                        <span class="card-tag" style="background:var(--tag-green-bg);color:var(--tag-green-fg);">Workshop Resource</span>
                     </div>
                     <div class="artifact-card" onclick="navTo('pageB')">
                         <div class="card-icon" style="background:linear-gradient(135deg,#f7971e,#ffd200);">✍️</div>
                         <h3>Artifact 3 — Content Library</h3>
                         <p>Opens the Content Style Guide document in Google Docs.</p>
-                        <span class="card-tag" style="background:#fff8e1;color:#e09000;">↗ Google Docs</span>
+                        <span class="card-tag" style="background:var(--tag-amber-bg);color:var(--tag-amber-fg);">↗ Google Docs</span>
                     </div>
                     <div class="artifact-card" onclick="navTo('pageD')">
                         <div class="card-icon" style="background:linear-gradient(135deg,#1a8a5a,#43c6ac);">🔍</div>
                         <h3>Artifact 4 — Research Files</h3>
                         <p>Desk research, bot persona, and sample dialogue resources.</p>
-                        <span class="card-tag" style="background:#f0fff8;color:#1a8a5a;">3 files</span>
+                        <span class="card-tag" style="background:var(--tag-green-bg);color:var(--tag-green-fg);">3 files</span>
                     </div>
                 </div>
             </div>
@@ -110,7 +112,7 @@
                 <div style="padding:40px 48px;">
 
                         <section id="pb-purpose">
-                            <h2 class="sec" style="font-size:1.5em; border-bottom:2px solid #e9ecef; padding-bottom:10px; margin-bottom:20px;">1. Purpose</h2>
+                            <h2 class="sec" style="font-size:1.5em; border-bottom:2px solid var(--border-soft); padding-bottom:10px; margin-bottom:20px;">1. Purpose</h2>
                             <div class="code-block"><div class="code-header"><span class="code-label">Purpose</span><button class="copy-btn" onclick="copyCode(this)"><svg class="copy-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>Copy</button></div><pre>NYC 311 Chat Assistant — A conversational AI helper for New York City's
 non-emergency service system.
 
@@ -132,10 +134,10 @@ Primary Users
                         </section>
 
                         <section id="pb-usecase" style="margin-top:52px;">
-                            <h2 class="sec" style="font-size:1.5em; border-bottom:2px solid #e9ecef; padding-bottom:10px; margin-bottom:20px;">2. Project Details</h2>
+                            <h2 class="sec" style="font-size:1.5em; border-bottom:2px solid var(--border-soft); padding-bottom:10px; margin-bottom:20px;">2. Project Details</h2>
 
-                            <h3 style="margin:20px 0 10px; color:#1e3c72;">The Problem &amp; Opportunity</h3>
-                            <p style="font-weight:600; color:#1e3c72; margin-bottom:8px;">Why 311 Needs AI</p>
+                            <h3 style="margin:20px 0 10px; color:var(--heading);">The Problem &amp; Opportunity</h3>
+                            <p style="font-weight:600; color:var(--heading); margin-bottom:8px;">Why 311 Needs AI</p>
                             <ul>
                                 <li>Call volume overload created long wait times for millions of residents annually</li>
                                 <li>Limited overnight staffing reduces accessibility for non-traditional work schedules</li>
@@ -143,15 +145,15 @@ Primary Users
                                 <li>High operational costs strain the city budget while demand continues to grow</li>
                             </ul>
 
-                            <h3 style="margin:28px 0 10px; color:#1e3c72;">Why the Previous Chatbot Failed</h3>
-                            <p style="font-weight:600; color:#b71c1c; margin-bottom:8px;">Fatal Flaw: Illegal Advice</p>
+                            <h3 style="margin:28px 0 10px; color:var(--heading);">Why the Previous Chatbot Failed</h3>
+                            <p style="font-weight:600; color:var(--danger); margin-bottom:8px;">Fatal Flaw: Illegal Advice</p>
                             <p>The MyCity chatbot gave advice that violated NYC law:</p>
                             <ul>
                                 <li>Told employers they could take workers' tips (illegal wage theft)</li>
                                 <li>Said businesses could operate cashless (banned by 2020 NYC law)</li>
                                 <li>Could recite laws correctly but consistently misinterpreted their meaning</li>
                             </ul>
-                            <p style="font-weight:600; color:#1e3c72; margin:16px 0 8px;">Root Cause</p>
+                            <p style="font-weight:600; color:var(--heading); margin:16px 0 8px;">Root Cause</p>
                             <ul>
                                 <li>No verification system to check responses against authoritative legal sources</li>
                                 <li>Inadequate testing — no adversarial probing or legal expert review before launch</li>
@@ -160,13 +162,13 @@ Primary Users
                                 <li>No continuous monitoring to catch errors after deployment</li>
                             </ul>
 
-                            <h3 style="margin:28px 0 10px; color:#1e3c72;">Conclusions</h3>
+                            <h3 style="margin:28px 0 10px; color:var(--heading);">Conclusions</h3>
                         </section>
 
                         <section id="pb-entry" style="margin-top:52px;">
-                            <h2 class="sec" style="font-size:1.5em; border-bottom:2px solid #e9ecef; padding-bottom:10px; margin-bottom:20px;">3. Tone &amp; Voice</h2>
+                            <h2 class="sec" style="font-size:1.5em; border-bottom:2px solid var(--border-soft); padding-bottom:10px; margin-bottom:20px;">3. Tone &amp; Voice</h2>
 
-                            <h3 style="margin:20px 0 10px; color:#1e3c72;">Tone &amp; Voice</h3>
+                            <h3 style="margin:20px 0 10px; color:var(--heading);">Tone &amp; Voice</h3>
                             <ul>
                                 <li><strong>Clear:</strong> Straightforward language, no jargon, no filler phrases</li>
                                 <li><strong>Direct:</strong> Gets to the point without small talk or preamble</li>
@@ -175,11 +177,11 @@ Primary Users
                                 <li><strong>Respectful:</strong> Treats all residents with equal courtesy regardless of how they write</li>
                             </ul>
 
-                            <h3 style="margin:28px 0 10px; color:#1e3c72;">What It Is Not</h3>
+                            <h3 style="margin:28px 0 10px; color:var(--heading);">What It Is Not</h3>
                             <p>Humanized language that simulates feeling — phrases like "I'm so sorry to hear that" or "Great question!" — is deliberately excluded. Simulated empathy can create false trust and lead users to accept incorrect information. Empathy is expressed through action: routing the right resources quickly, not through performative language.</p>
                             <p>The bot is also not opinionated, over-reassuring, humorous, or deferential. It communicates what is known, not what is hoped.</p>
 
-                            <h3 style="margin:28px 0 10px; color:#1e3c72;">Responsible AI Alignment</h3>
+                            <h3 style="margin:28px 0 10px; color:var(--heading);">Responsible AI Alignment</h3>
                             <ul>
                                 <li><strong>Transparency:</strong> Discloses AI identity upfront; cites sources for every factual claim; flags uncertainty rather than guessing</li>
                                 <li><strong>Fairness:</strong> Applies the same tone and quality of response to all users; bias is monitored through quarterly interactions audits</li>
@@ -190,7 +192,7 @@ Primary Users
                         </section>
 
                         <section id="pb-intents" style="margin-top:52px;">
-                            <h2 class="sec" style="font-size:1.5em; border-bottom:2px solid #e9ecef; padding-bottom:10px; margin-bottom:20px;">4. User Intent Examples</h2>
+                            <h2 class="sec" style="font-size:1.5em; border-bottom:2px solid var(--border-soft); padding-bottom:10px; margin-bottom:20px;">4. User Intent Examples</h2>
                             <div class="code-block"><div class="code-header"><span class="code-label">User Intent Examples</span><button class="copy-btn" onclick="copyCode(this)"><svg class="copy-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>Copy</button></div><pre>Reporting Intents
    "There's a pothole on my street"
    "I need to report illegal dumping"
@@ -219,7 +221,7 @@ Service Discovery
                         </section>
 
                         <section id="pb-responses" style="margin-top:52px;">
-                            <h2 class="sec" style="font-size:1.5em; border-bottom:2px solid #e9ecef; padding-bottom:10px; margin-bottom:20px;">5. Bot Responses</h2>
+                            <h2 class="sec" style="font-size:1.5em; border-bottom:2px solid var(--border-soft); padding-bottom:10px; margin-bottom:20px;">5. Bot Responses</h2>
                             <div class="code-block"><div class="code-header"><span class="code-label">Bot Responses</span><button class="copy-btn" onclick="copyCode(this)"><svg class="copy-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>Copy</button></div><pre>Empathetic Tone
    "I understand how disruptive noise can be, especially late at night.
    Let me help you file a complaint right now."
@@ -250,7 +252,7 @@ Response Structure
                         </section>
 
                         <section id="pb-happypath" style="margin-top:52px;">
-                            <h2 class="sec" style="font-size:1.5em; border-bottom:2px solid #e9ecef; padding-bottom:10px; margin-bottom:20px;">6. Happy Path Flow</h2>
+                            <h2 class="sec" style="font-size:1.5em; border-bottom:2px solid var(--border-soft); padding-bottom:10px; margin-bottom:20px;">6. Happy Path Flow</h2>
                             <div class="code-block"><div class="code-header"><span class="code-label">Scenario: Reporting a Pothole</span><button class="copy-btn" onclick="copyCode(this)"><svg class="copy-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>Copy</button></div><pre>1. User Entry
    "There's a huge pothole on my street"
 
@@ -283,7 +285,7 @@ Response Structure
                         </section>
 
                         <section id="pb-edge" style="margin-top:52px;">
-                            <h2 class="sec" style="font-size:1.5em; border-bottom:2px solid #e9ecef; padding-bottom:10px; margin-bottom:20px;">7. Edge Cases</h2>
+                            <h2 class="sec" style="font-size:1.5em; border-bottom:2px solid var(--border-soft); padding-bottom:10px; margin-bottom:20px;">7. Edge Cases</h2>
                             <div class="code-block"><div class="code-header"><span class="code-label">Edge Cases</span><button class="copy-btn" onclick="copyCode(this)"><svg class="copy-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>Copy</button></div><pre>User in Distress
    Trigger: "someone is hurt," "fire," "crime in progress"
    Response: "This sounds like an emergency. Please call 911 immediately
@@ -316,8 +318,8 @@ Language Barrier
                         </section>
 
                         <section id="pb-faq" style="margin-top:52px;">
-                            <h2 class="sec" style="font-size:1.5em; border-bottom:2px solid #e9ecef; padding-bottom:10px; margin-bottom:20px;">8. Anticipated Questions</h2>
-                            <h3 style="margin:20px 0 10px; color:#1e3c72;">Early Journey</h3>
+                            <h2 class="sec" style="font-size:1.5em; border-bottom:2px solid var(--border-soft); padding-bottom:10px; margin-bottom:20px;">8. Anticipated Questions</h2>
+                            <h3 style="margin:20px 0 10px; color:var(--heading);">Early Journey</h3>
                             <ul>
                                 <li>"What is 311?"</li>
                                 <li>"What can you help me with?"</li>
@@ -325,7 +327,7 @@ Language Barrier
                                 <li>"Do you speak Spanish?"</li>
                                 <li>"Is this free?"</li>
                             </ul>
-                            <h3 style="margin:20px 0 10px; color:#1e3c72;">During Reporting</h3>
+                            <h3 style="margin:20px 0 10px; color:var(--heading);">During Reporting</h3>
                             <ul>
                                 <li>"Do I need to give my name?"</li>
                                 <li>"Will this be anonymous?"</li>
@@ -333,7 +335,7 @@ Language Barrier
                                 <li>"What happens after I submit this?"</li>
                                 <li>"What if I don't know the exact address?"</li>
                             </ul>
-                            <h3 style="margin:20px 0 10px; color:#1e3c72;">After Submission</h3>
+                            <h3 style="margin:20px 0 10px; color:var(--heading);">After Submission</h3>
                             <ul>
                                 <li>"Did you get my complaint?"</li>
                                 <li>"When will this be fixed?"</li>
@@ -341,7 +343,7 @@ Language Barrier
                                 <li>"Can I cancel my complaint?"</li>
                                 <li>"What if nothing happens?"</li>
                             </ul>
-                            <h3 style="margin:20px 0 10px; color:#1e3c72;">Service-Specific</h3>
+                            <h3 style="margin:20px 0 10px; color:var(--heading);">Service-Specific</h3>
                             <ul>
                                 <li><strong>Sanitation:</strong> "When is trash pickup?" · "How do I schedule bulk item pickup?"</li>
                                 <li><strong>Transportation:</strong> "When is alternate side parking?" · "How do I request a speed bump?"</li>
@@ -351,7 +353,7 @@ Language Barrier
                         </section>
 
                         <section id="pb-resources" style="margin-top:52px; margin-bottom:80px;">
-                            <h2 class="sec" style="font-size:1.5em; border-bottom:2px solid #e9ecef; padding-bottom:10px; margin-bottom:20px;">9. Helpful Information the Bot Provides</h2>
+                            <h2 class="sec" style="font-size:1.5em; border-bottom:2px solid var(--border-soft); padding-bottom:10px; margin-bottom:20px;">9. Helpful Information the Bot Provides</h2>
                             <div class="code-block"><div class="code-header"><span class="code-label">Helpful Information</span><button class="copy-btn" onclick="copyCode(this)"><svg class="copy-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>Copy</button></div><pre>Explanations &amp; Definitions
    What 311 is and how it differs from 911
    Service request lifecycle (submitted → in progress → resolved → closed)
@@ -748,20 +750,20 @@ Before finalizing, ensure:
                         <div class="artifact-card" onclick="window.open('https://docs.google.com/document/d/1xApoipUDEbZA7-5NDC00BRwinqYyUKZx/edit','_blank')">
                             <div class="card-icon" style="background:linear-gradient(135deg,#f7971e,#ffd200);">✍️</div>
                             <h3>Content Style Guide</h3>
-                            <p style="color:#6c757d; font-size:0.88em;">Version 1.0.0 — Feb 2026</p>
-                            <span class="card-tag" style="background:#fff8e1;color:#e09000;">↗ Open in Google Docs</span>
+                            <p style="color:var(--text-muted); font-size:0.88em;">Version 1.0.0 — Feb 2026</p>
+                            <span class="card-tag" style="background:var(--tag-amber-bg);color:var(--tag-amber-fg);">↗ Open in Google Docs</span>
                         </div>
                         <div class="artifact-card" onclick="window.open('https://docs.google.com/document/d/1xc3tM5BG5G-O0zDMMd7d0xwZs51T148yzpuCr-DzJLI/edit?tab=t.b2hdwgvraigx','_blank')">
                             <div class="card-icon" style="background:linear-gradient(135deg,#6a11cb,#2575fc);">🎙️</div>
                             <h3>VUI Foundations</h3>
-                            <p style="color:#6c757d; font-size:0.88em;">Version 1.0.0 — Feb 2026</p>
-                            <span class="card-tag" style="background:#f0f0ff;color:#6a11cb;">↗ Open in Google Docs</span>
+                            <p style="color:var(--text-muted); font-size:0.88em;">Version 1.0.0 — Feb 2026</p>
+                            <span class="card-tag" style="background:var(--tag-blue-bg);color:var(--tag-blue-fg);">↗ Open in Google Docs</span>
                         </div>
                         <div class="artifact-card" onclick="window.open('https://docs.google.com/document/d/1CB0rmsP8_KbW_xn0MQFzgKnN-g0zJHJ0/edit?rtpof=true','_blank')">
                             <div class="card-icon" style="background:linear-gradient(135deg,#11998e,#38ef7d);">💬</div>
                             <h3>Dialogue Presets</h3>
-                            <p style="color:#6c757d; font-size:0.88em;">Version 1.0.0 — Feb 2026</p>
-                            <span class="card-tag" style="background:#f0fff8;color:#11998e;">↗ Open in Google Docs</span>
+                            <p style="color:var(--text-muted); font-size:0.88em;">Version 1.0.0 — Feb 2026</p>
+                            <span class="card-tag" style="background:var(--tag-green-bg);color:var(--tag-green-fg);">↗ Open in Google Docs</span>
                         </div>
                     </div>
                 </div>
@@ -776,26 +778,26 @@ Before finalizing, ensure:
                         <div class="artifact-card" onclick="window.open('https://docs.google.com/document/d/1sUIkWhJcTlou1YsOMgEulXf6WRRQZM6ekNtj786dIYY/edit?tab=t.b7pi9sgq6fom','_blank')">
                             <div class="card-icon" style="background:linear-gradient(135deg,#1a8a5a,#43c6ac);">📋</div>
                             <h3>Desk Research</h3>
-                            <p style="color:#6c757d; font-size:0.88em;">Background research and findings</p>
-                            <span class="card-tag" style="background:#f0fff8;color:#1a8a5a;">↗ Open in Google Docs</span>
+                            <p style="color:var(--text-muted); font-size:0.88em;">Background research and findings</p>
+                            <span class="card-tag" style="background:var(--tag-green-bg);color:var(--tag-green-fg);">↗ Open in Google Docs</span>
                         </div>
                         <div class="artifact-card" onclick="window.open('https://docs.google.com/document/d/1Ws5FUxBd_U7CAEmCCLpgesM6MZYOeWKnQTDslB8fSvg/edit?tab=t.ewl92rrlvqo0','_blank')">
                             <div class="card-icon" style="background:linear-gradient(135deg,#667eea,#764ba2);">🤖</div>
                             <h3>Bot Persona</h3>
-                            <p style="color:#6c757d; font-size:0.88em;">Character and personality definition</p>
-                            <span class="card-tag" style="background:#f0f0ff;color:#667eea;">↗ Open in Google Docs</span>
+                            <p style="color:var(--text-muted); font-size:0.88em;">Character and personality definition</p>
+                            <span class="card-tag" style="background:var(--tag-blue-bg);color:var(--tag-blue-fg);">↗ Open in Google Docs</span>
                         </div>
                         <div class="artifact-card" onclick="window.open('https://docs.google.com/document/d/1sUIkWhJcTlou1YsOMgEulXf6WRRQZM6ekNtj786dIYY/edit?tab=t.f6aacxav7xi','_blank')">
                             <div class="card-icon" style="background:linear-gradient(135deg,#f7971e,#ffd200);">💬</div>
                             <h3>Sample Dialogue</h3>
-                            <p style="color:#6c757d; font-size:0.88em;">Example conversation flows and scripts</p>
-                            <span class="card-tag" style="background:#fff8e1;color:#e09000;">↗ Open in Google Docs</span>
+                            <p style="color:var(--text-muted); font-size:0.88em;">Example conversation flows and scripts</p>
+                            <span class="card-tag" style="background:var(--tag-amber-bg);color:var(--tag-amber-fg);">↗ Open in Google Docs</span>
                         </div>
                         <div class="artifact-card" onclick="window.open('https://docs.google.com/document/d/15qW9F3bwUZaOoyhmhcbqBkVyUqxuWK4_t4w8FxN9jyM/edit?tab=t.ireyenpzphqo#heading=h.haw3ai9dv0do','_blank')">
                             <div class="card-icon" style="background:linear-gradient(135deg,#2575fc,#6a11cb);">🎨</div>
                             <h3>Design Canvas Prompts</h3>
-                            <p style="color:#6c757d; font-size:0.88em;">Prompts for the Design Canvas workshop activity</p>
-                            <span class="card-tag" style="background:#f0f0ff;color:#2575fc;">↗ Open in Google Docs</span>
+                            <p style="color:var(--text-muted); font-size:0.88em;">Prompts for the Design Canvas workshop activity</p>
+                            <span class="card-tag" style="background:var(--tag-blue-bg);color:var(--tag-blue-fg);">↗ Open in Google Docs</span>
                         </div>
                     </div>
                 </div>
@@ -811,36 +813,36 @@ Before finalizing, ensure:
                         <div class="artifact-card" onclick="window.open('https://drive.google.com/drive/folders/1HBTwGIwHyY4MGJIv2MOxwnFKwJEBuQ2F','_blank')" style="display:flex; align-items:center; gap:16px; padding:18px 20px;">
                             <div class="card-icon" style="background:linear-gradient(135deg,#667eea,#764ba2); width:42px; height:42px; border-radius:10px; flex-shrink:0; font-size:1.2em;">📝</div>
                             <div style="flex:1;">
-                                <h3 style="font-size:0.97em; margin:0 0 3px; color:#1e3c72;">Exercise Files</h3>
-                                <p style="font-size:0.82em; color:#6c757d; margin:0;">Google Drive</p>
+                                <h3 style="font-size:0.97em; margin:0 0 3px; color:var(--heading);">Exercise Files</h3>
+                                <p style="font-size:0.82em; color:var(--text-muted); margin:0;">Google Drive</p>
                             </div>
-                            <span style="color:#adb5bd; font-size:1em;">↗</span>
+                            <span style="color:var(--text-faint); font-size:1em;">↗</span>
                         </div>
 
                         <div class="artifact-card" onclick="window.open('https://drive.google.com/drive/folders/1MrhyL5i6boh9BqH4XJ832zr9-k95IKBf?usp=sharing','_blank')" style="display:flex; align-items:center; gap:16px; padding:18px 20px;">
                             <div class="card-icon" style="background:linear-gradient(135deg,#f7971e,#ffd200); width:42px; height:42px; border-radius:10px; flex-shrink:0; font-size:1.2em;">📊</div>
                             <div style="flex:1;">
-                                <h3 style="font-size:0.97em; margin:0 0 3px; color:#1e3c72;">Presentation</h3>
-                                <p style="font-size:0.82em; color:#6c757d; margin:0;">Google Drive</p>
+                                <h3 style="font-size:0.97em; margin:0 0 3px; color:var(--heading);">Presentation</h3>
+                                <p style="font-size:0.82em; color:var(--text-muted); margin:0;">Google Drive</p>
                             </div>
-                            <span style="color:#adb5bd; font-size:1em;">↗</span>
+                            <span style="color:var(--text-faint); font-size:1em;">↗</span>
                         </div>
 
                         <div class="artifact-card" onclick="window.open('https://drive.google.com/drive/folders/1BE77_iZhWtKVYztJqezaGjtS0rmZ-uV7','_blank')" style="display:flex; align-items:center; gap:16px; padding:18px 20px;">
                             <div class="card-icon" style="background:linear-gradient(135deg,#ee0979,#ff6a00); width:42px; height:42px; border-radius:10px; flex-shrink:0; font-size:1.2em;">🤖</div>
                             <div style="flex:1;">
-                                <h3 style="font-size:0.97em; margin:0 0 3px; color:#1e3c72;">Voiceflow Assets</h3>
-                                <p style="font-size:0.82em; color:#6c757d; margin:0;">Google Drive</p>
+                                <h3 style="font-size:0.97em; margin:0 0 3px; color:var(--heading);">Voiceflow Assets</h3>
+                                <p style="font-size:0.82em; color:var(--text-muted); margin:0;">Google Drive</p>
                             </div>
-                            <span style="color:#adb5bd; font-size:1em;">↗</span>
+                            <span style="color:var(--text-faint); font-size:1em;">↗</span>
                         </div>
 
                     </div>
 
                     <!-- Apps to Download -->
                     <div style="margin-top: 44px; max-width: 520px;">
-                        <h3 style="color:#1e3c72; font-size:1.3em; margin-bottom:8px;">Apps to Download</h3>
-                        <p style="color:#6c757d; font-size:0.95em; margin-bottom:16px;">Before the workshop, please make sure to create accounts for the following tools:</p>
+                        <h3 style="color:var(--heading); font-size:1.3em; margin-bottom:8px;">Apps to Download</h3>
+                        <p style="color:var(--text-muted); font-size:0.95em; margin-bottom:16px;">Before the workshop, please make sure to create accounts for the following tools:</p>
                         <ul>
                             <li><a href="https://voiceflow.com" target="_blank" style="color:#667eea; text-decoration:none; font-weight:600;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Voiceflow</a></li>
                             <li><a href="https://claude.ai" target="_blank" style="color:#667eea; text-decoration:none; font-weight:600;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Claude</a></li>
@@ -855,7 +857,9 @@ Before finalizing, ensure:
     </div><!-- /body-layout -->
 
     <footer>
-        <p><strong>NYC 311 Chat Assistant Project Wiki</strong> &nbsp;·&nbsp; <span style="font-family: monospace; background: #e9ecef; padding: 2px 8px; border-radius: 4px; font-size: 0.85em;">v2.11.0</span></p>
+        <strong>NYC 311 Chat Assistant Project Wiki 2026</strong>
+        <span class="version">v2.12.0</span>
+        <strong>Made by Opencivic.tech Team</strong>
     </footer>
 
 </div><!-- /shell -->

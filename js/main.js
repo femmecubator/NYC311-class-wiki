@@ -48,3 +48,29 @@ function copyCode(button) {
         setTimeout(() => { button.innerHTML = orig; button.classList.remove('copied'); }, 2000);
     });
 }
+
+// Theme toggle: saved choice wins, otherwise follow the system setting
+function currentTheme() {
+    return document.documentElement.dataset.theme ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+}
+
+function syncThemeButton() {
+    const btn = document.getElementById('themeToggle');
+    if (!btn) return;
+    const dark = currentTheme() === 'dark';
+    btn.textContent = dark ? '☀️' : '🌙';
+    btn.setAttribute('aria-pressed', String(dark));
+    btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+}
+
+function setTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem('theme', theme); } catch (e) {}
+    syncThemeButton();
+}
+
+document.getElementById('themeToggle').addEventListener('click', () => {
+    setTheme(currentTheme() === 'dark' ? 'light' : 'dark');
+});
+syncThemeButton();
