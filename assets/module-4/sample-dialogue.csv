@@ -1,0 +1,36 @@
+User Intent Node,Utterance,Bot Response,Buttons
+Welcome,,"👋 Welcome to NYC 311 Chat!   Bot: I'm here to help you report non-emergency issues, check on existing requests, and get information about city services. I can help you with:   - Report problems (potholes, noise, sanitation, graffiti, etc.)  - Check the status of a 311 request - Find information about city services  - Connect you to the right department   What can I help you with today?","  - Report problems (potholes, noise, sanitation, graffiti, etc.)  - Check the status  - Connect you to someone"
+Request Initiation,"User: ""There's a huge pothole on my street""","Bot: ""I'll help you report that pothole to the Department of 
+Transportation. They typically respond to pothole complaints within 30 days.  To file your report, I need the location. What's the address or 
+nearest cross streets?""",
+Information Gathering,"User: ""Corner of 5th Ave and 23rd Street""","Bot: ""Got it - 5th Avenue and 23rd Street in Manhattan.   How would you describe the size?
+1. Small (less than 2 feet across)
+2. Medium (2-4 feet across)  
+3. Large (more than 4 feet across)","1. Small (less than 2 feet across)
+2. Medium (2-4 feet across)  
+3. Large (more than 4 feet across)"
+Confirmation,"User: ""3 - it's really big""","Bot: ""That does sound significant. A few more quick questions:
+
+📸 Do you have a photo you can share? (optional but helps prioritize) 
+⚠️ Is it causing an immediate safety hazard - like water main break or exposed utility lines?""",
+Gather additional information,"User: ""No that's everything""","Bot: ""Perfect. To complete your report, I'll need:
+
+📧 Email or 📱 Phone number (to send you updates and your Service 
+Request number)
+
+Which would you prefer?""",
+Contact Information,"User: ""john.doe@email.com""","Bot: ""✅ Your pothole report has been submitted!
+
+**Service Request #:** SR123456789
+**Location:** 5th Ave & 23rd St, Manhattan
+**Reported:** February 2, 2026 at 2:45 PM
+**Expected Response:** Within 30 days
+
+You'll receive email updates at john.doe@email.com when:
+• Your request is reviewed
+• Work is scheduled  
+• Repairs are completed
+
+You can check status anytime by sharing your SR number with me or 
+visiting nyc.gov/311central",
+,,"Is there anything else I can help you with today?""",
