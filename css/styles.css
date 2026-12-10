@@ -131,17 +131,17 @@ header {
 .home-hero h1 { font-size: 2.25em; font-weight: 700; color: var(--text-strong); margin-bottom: 10px; }
 .home-hero h2 { font-size: 1.5em; color: var(--heading); margin-bottom: 10px; }
 .home-hero p  { color: var(--text-muted); font-size: 1.05em; }
-.artifact-grid {
+.module-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
     gap: 20px;
     padding: 36px 50px;
 }
-.artifact-card {
+.module-card {
     border: 1.5px solid var(--border-soft); border-radius: 12px;
     padding: 24px; cursor: pointer; transition: all 0.2s;
 }
-.artifact-card:hover { border-color: #667eea; box-shadow: 0 4px 20px rgba(102,126,234,0.15); transform: translateY(-2px); }
+.module-card:hover { border-color: #667eea; box-shadow: 0 4px 20px rgba(102,126,234,0.15); transform: translateY(-2px); }
 .card-icon {
     width: 48px; height: 48px; border-radius: 12px;
     background: linear-gradient(135deg, #667eea, #764ba2);
@@ -149,8 +149,8 @@ header {
     font-size: 1.4em; margin-bottom: 16px;
     color: white; font-weight: 700;
 }
-.artifact-card h3 { font-size: 1em; font-weight: 700; color: var(--heading); margin-bottom: 6px; }
-.artifact-card p  { font-size: 0.88em; color: var(--text-muted); line-height: 1.5; }
+.module-card h3 { font-size: 1em; font-weight: 700; color: var(--heading); margin-bottom: 6px; }
+.module-card p  { font-size: 0.88em; color: var(--text-muted); line-height: 1.5; }
 .card-tag {
     display: inline-block; margin-top: 14px; padding: 3px 10px;
     background: var(--accent-soft); color: #667eea;
@@ -164,7 +164,7 @@ header {
 .empty-icon { font-size: 3em; }
 .empty-state p { font-size: 1em; margin: 0; }
 
-/* ARTIFACT 1 INNER TABS */
+/* MODULE 1 INNER TABS */
 .inner-tabs {
     display: flex; flex-wrap: wrap;
     background: var(--surface-alt); border-bottom: 2px solid var(--border);
@@ -229,7 +229,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: center; align-items: c
     .sidebar-label, .sidebar-divider { display: none; }
     .nav-item { padding: 8px 14px; font-size: 0.82em; }
     .nav-sub { display: none; }
-    .home-hero, .artifact-grid, .placeholder-page { padding: 0; }
+    .home-hero, .module-grid, .placeholder-page { padding: 0; }
     .page { padding: 24px; }
     .inner-section { padding: 20px; }
 }
