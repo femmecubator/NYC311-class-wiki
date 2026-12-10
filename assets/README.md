@@ -13,13 +13,13 @@ Markdown copies of the Module 3 and Module 4 Google Docs, staged here for the Go
 | `module-4/research-5-activity-for-workflow.md` | same doc, tab "Activity for Workflow" | 4 | 2026-12-10 | |
 | `module-4/voiceflow-manifest-instructions-globals.md` | Voiceflow Manifest: Instructions + Globals (`1Ws5FUxBd_U7CAEmCCLpgesM6MZYOeWKnQTDslB8fSvg`) | 4 | 2026-03-20 | Linked on the site as "Bot Persona" |
 | `module-4/design-canvas.md` | DEFINE: Design Canvas (`15qW9F3bwUZaOoyhmhcbqBkVyUqxuWK4_t4w8FxN9jyM`) | 4 | 2026-06-05 | Export ends mid-sentence |
+| `module-3/voice-and-tone-guide.md` | KB: CONTENT: Voice and Tone Guide.docx (`1xApoipUDEbZA7-5NDC00BRwinqYyUKZx`), linked as "Content Style Guide" | 3 | 2026-03-17 | Converted from the original .docx |
+| `module-3/dialogue-defaults.md` | CONTENT: nyc311_dialogue_defaults.docx (`1CB0rmsP8_KbW_xn0MQFzgKnN-g0zJHJ0`), linked as "Dialogue Presets" | 3 | 2026-03-18 | Converted from the original .docx |
 | `module-3/vui-principles-global-defaults.md` | DESIGN: VUI Principles - Global Defaults (`1xc3tM5BG5G-O0zDMMd7d0xwZs51T148yzpuCr-DzJLI`) | 3 | 2026-06-06 | Export ends mid-sentence; last section empty |
 
-## Parked
+## Word files
 
-The two Word files are not converted: the Drive text export collapses table cells, garbles emoji and, for one, cuts the text off. They need an owner check or a better export.
-- KB: CONTENT: Voice and Tone Guide.docx (`1xApoipUDEbZA7-5NDC00BRwinqYyUKZx`), Module 3 "Content Style Guide"
-- CONTENT: nyc311_dialogue_defaults.docx (`1CB0rmsP8_KbW_xn0MQFzgKnN-g0zJHJ0`), Module 3 "Dialogue Presets"
+The two Word files were first parked because the Drive text export collapsed their table cells, garbled emoji and cut one off. They are now converted from the original `.docx` files (downloaded by the doc owner), so tables, the emoji and the ending are intact. Content controls (the "DO / DON'T" table headers) are included.
 
 ## Conversion rules applied
 
@@ -29,7 +29,7 @@ Text is kept as exported. Only export noise was cleaned:
 - kept `\#`, `\-`, `\*`, `\<` and `\>` escaped so the source's literal characters (for example the `<role>` pseudo-tags and `###` in the Voiceflow prompt) show as text;
 - tables: dropped the empty header row and promoted the first row to the header;
 - split the RESEARCH doc into one file per tab.
-Source typos and conflicts are not corrected.
+The two Word files were converted with python-docx (headings from Word heading styles, bold and italic kept, one-cell layout tables as quotes, other tables as pipe tables with `<br>` between paragraphs in a cell). Source typos and conflicts are not corrected.
 
 ## Fidelity check (word count within 2%, headings and links equal)
 
@@ -39,8 +39,10 @@ Source typos and conflicts are not corrected.
 | Voiceflow Manifest | 2,663 / 2,648 (-0.6%) | 1 / 1 | 6 / 6 |
 | Design Canvas | 3,847 / 3,847 (0%) | 2 / 2 | 73 / 73 |
 | VUI Principles | 6,525 / 6,523 (0%) | 0 / 0 | 126 / 126 |
+| Voice and Tone Guide (.docx) | 3,041 / 3,041 (0%, vs pandoc text) | 0 / 0 | 34 headings |
+| Dialogue Defaults (.docx) | 1,516 / 1,516 (0%, vs pandoc text) | 0 / 0 | none (section titles are bold lines in the source) |
 
-Source words exclude the 2 words of each removed `end list` marker. The 10-fact spot check against the Drive docs and the owner review are still to do.
+Word counts for the .docx files are compared with pandoc's plain-text read of the original. Source words exclude the 2 words of each removed `end list` marker. The 10-fact spot check against the Drive docs and the owner review are still to do.
 
 ## Known gaps
 - Images and drawings are not exported by Drive; none are included.

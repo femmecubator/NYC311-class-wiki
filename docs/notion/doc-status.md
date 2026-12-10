@@ -2,7 +2,7 @@
 
 Tracks every Google Doc in scope for the Google Docs to Notion conversion ([spec](../specs/google-docs-to-notion.md)). Mirrored on a Notion page. Last checked against Drive: 2026-12-10.
 
-**Status key:** Not started, Staged (unreviewed), Parked, Converted, Needs owner review, Synced, Stale, Archived. Staged copies of 4 docs are in [`assets/`](../../assets/README.md); the 2 Word files are parked.
+**Status key:** Not started, Staged (unreviewed), Parked, Converted, Needs owner review, Synced, Stale, Archived. Staged copies of all 6 Module 3 and 4 docs are in [`assets/`](../../assets/README.md).
 
 ## Module 3 and Module 4 (phases P1 and P2)
 
@@ -11,9 +11,9 @@ Tracks every Google Doc in scope for the Google Docs to Notion conversion ([spec
 | 1 | RESEARCH: 311 NYC Chatbot by SS | Desk Research; Sample Dialogue | 4 | Google Doc, 5 tabs | 2026-12-10 | Teammate (SS) | P1 pilot | Staged (unreviewed) | Two site cards point to tabs of this one doc. Owner is a teammate; convert a copy and ask before archiving. Edited today, so re-check before sync. |
 | 2 | Voiceflow Manifest: Instructions + Globals | Bot Persona | 4 | Google Doc | 2026-03-20 | Wiki maintainer | P2 | Staged (unreviewed) | Site label and Drive title differ; confirm this is the intended Bot Persona doc. Lives in the Voiceflow Assets folder. |
 | 3 | DEFINE: Design Canvas | Design Canvas Prompts | 4 | Google Doc | 2026-06-05 | Wiki maintainer | P2 | Staged (unreviewed) | Drive export ends mid-sentence; check the original. |
-| 4 | KB: CONTENT: Voice and Tone Guide.docx | Content Style Guide | 3 | Word file in Drive | 2026-03-17 | Wiki maintainer | P2 | Parked | Word file: text export collapses table cells and garbles emoji. Needs owner check or a better export. Site label and Drive title differ. |
+| 4 | KB: CONTENT: Voice and Tone Guide.docx | Content Style Guide | 3 | Word file in Drive | 2026-03-17 | Wiki maintainer | P2 | Staged (unreviewed) | Converted from the original .docx (tables and ending intact). Site label and Drive title differ. |
 | 5 | DESIGN: VUI Principles - Global Defaults | VUI Foundations | 3 | Google Doc | 2026-06-06 | Wiki maintainer | P2 | Staged (unreviewed) | Drive export ends mid-sentence and the last section (Turntaking) is empty; check the original. |
-| 6 | CONTENT: nyc311_dialogue_defaults.docx | Dialogue Presets | 3 | Word file in Drive | 2026-03-18 | Wiki maintainer | P2 | Parked | Word file: table cells collapsed in the text export. Needs owner check or a better export. |
+| 6 | CONTENT: nyc311_dialogue_defaults.docx | Dialogue Presets | 3 | Word file in Drive | 2026-03-18 | Wiki maintainer | P2 | Staged (unreviewed) | Converted from the original .docx. |
 
 ## Rest of Wiki Files (phase P3)
 
@@ -33,7 +33,6 @@ Tracks every Google Doc in scope for the Google Docs to Notion conversion ([spec
 ## Summary
 
 - 8 docs in scope: 6 in P1/P2 (Modules 3 and 4), 2 in P3.
-- 4 staged as markdown in `assets/` (RESEARCH split into 5 tab files, Voiceflow Manifest, Design Canvas, VUI Principles); 0 converted to Notion yet, 0 in owner review, 0 archived.
-- 2 Word files parked (#4, #6).
+- All 6 Module 3 and 4 docs staged as markdown in `assets/` (RESEARCH split into 5 tab files); 0 converted to Notion yet, 0 in owner review, 0 archived.
 - 2 staged docs have Drive exports that end mid-sentence (#3, #5): check the originals.
 - 1 doc is owned by a teammate (#1); 2 site labels do not match their Drive titles (#2, #4).
