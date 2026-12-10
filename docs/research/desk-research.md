@@ -2,7 +2,7 @@
 
 **Source:** Google Doc "RESEARCH: 311 NYC Chatbot by SS" (Wiki Files folder, Google Drive), "Research & Foundations" section. Author tag in the doc: SS.
 **Read:** 2026-12-09, read-only. This file is a summary. The Google Doc is the source of truth; if they differ, the Google Doc wins.
-**Shown on the site as:** Artifact 1, tab 10, "Desk Research" (`index.html`, section `pb-desk`).
+**Shown on the site as:** Module 1, tab 10, "Desk Research" (`index.html`, section `pb-desk`).
 
 Facts below are as the source doc states them. They have not been independently verified. The "Reviewer assessment" section at the end is the reviewer's, not the author's.
 

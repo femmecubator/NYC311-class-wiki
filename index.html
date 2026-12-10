@@ -32,26 +32,26 @@
             </button>
 
             <hr class="sidebar-divider">
-            <div class="sidebar-label">Research</div>
+            <div class="sidebar-label">Modules</div>
 
             <button class="nav-item" onclick="showPage('artifact1', this)">
                 <span class="nav-icon">📄</span>
-                <span class="nav-text">Artifact 1<span class="nav-sub">Project Brief</span></span>
+                <span class="nav-text">Module 1<span class="nav-sub">Project Brief</span></span>
             </button>
 
             <button class="nav-item" onclick="showPage('pageA', this)">
                 <span class="nav-icon">📚</span>
-                <span class="nav-text">Artifact 2<span class="nav-sub">Design Canvas</span></span>
+                <span class="nav-text">Module 2<span class="nav-sub">Design Canvas</span></span>
             </button>
 
             <button class="nav-item" onclick="showPage('pageB', this)">
                 <span class="nav-icon">✍️</span>
-                <span class="nav-text">Artifact 3<span class="nav-sub">Content Library</span></span>
+                <span class="nav-text">Module 3<span class="nav-sub">Content Library</span></span>
             </button>
 
             <button class="nav-item" onclick="showPage('pageD', this)">
                 <span class="nav-icon">🔍</span>
-                <span class="nav-text">Artifact 4<span class="nav-sub">Research Files</span></span>
+                <span class="nav-text">Module 4<span class="nav-sub">Research Files</span></span>
             </button>
         </nav>
 
@@ -71,32 +71,32 @@
                 <div class="artifact-grid">
                     <div class="artifact-card" onclick="navTo('artifact1')">
                         <div class="card-icon">📄</div>
-                        <h3>Artifact 1 — Project Brief</h3>
+                        <h3>Module 1 — Project Brief</h3>
                         <p>Full implementation plan: overview, use cases, entry points, user intents, bot responses, happy path, edge cases, FAQ, and resources.</p>
                         <span class="card-tag">10 sections</span>
                     </div>
                     <div class="artifact-card" onclick="navTo('pageA')">
                         <div class="card-icon" style="background:linear-gradient(135deg,#43c6ac,#191654);">📚</div>
-                        <h3>Artifact 2 — Design Canvas</h3>
+                        <h3>Module 2 — Design Canvas</h3>
                         <p>Contains example prompts that participants can use during the workshop.</p>
                         <span class="card-tag" style="background:var(--tag-green-bg);color:var(--tag-green-fg);">Workshop Resource</span>
                     </div>
                     <div class="artifact-card" onclick="navTo('pageB')">
                         <div class="card-icon" style="background:linear-gradient(135deg,#f7971e,#ffd200);">✍️</div>
-                        <h3>Artifact 3 — Content Library</h3>
+                        <h3>Module 3 — Content Library</h3>
                         <p>Opens the Content Style Guide document in Google Docs.</p>
                         <span class="card-tag" style="background:var(--tag-amber-bg);color:var(--tag-amber-fg);">↗ Google Docs</span>
                     </div>
                     <div class="artifact-card" onclick="navTo('pageD')">
                         <div class="card-icon" style="background:linear-gradient(135deg,#1a8a5a,#43c6ac);">🔍</div>
-                        <h3>Artifact 4 — Research Files</h3>
+                        <h3>Module 4 — Research Files</h3>
                         <p>Desk research, bot persona, and sample dialogue resources.</p>
                         <span class="card-tag" style="background:var(--tag-green-bg);color:var(--tag-green-fg);">3 files</span>
                     </div>
                 </div>
             </div>
 
-            <!-- ARTIFACT 1 -->
+            <!-- MODULE 1 -->
             <div id="artifact1" class="page" style="padding:0;">
                 <div class="inner-tabs">
                     <a href="#pb-purpose" class="inner-tab active" onclick="document.querySelectorAll('#artifact1 .inner-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">Purpose</a>
@@ -828,7 +828,7 @@ Before finalizing, ensure:
             <!-- SECTION B -->
             <div id="pageB" class="page">
                 <div class="placeholder-page">
-                    <h2>Artifact 3 — Content Library</h2>
+                    <h2>Module 3 — Content Library</h2>
                     <p>Content style resources for the NYC 311 Chat Assistant project.</p>
                     <div style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 20px;">
                         <div class="artifact-card" onclick="window.open('https://docs.google.com/document/d/1xApoipUDEbZA7-5NDC00BRwinqYyUKZx/edit','_blank')">
@@ -853,10 +853,10 @@ Before finalizing, ensure:
                 </div>
             </div>
 
-            <!-- ARTIFACT 4 -->
+            <!-- MODULE 4 -->
             <div id="pageD" class="page">
                 <div class="placeholder-page">
-                    <h2>Artifact 4 — Research Files</h2>
+                    <h2>Module 4 — Research Files</h2>
                     <p>Research documents supporting the NYC 311 Chat Assistant project.</p>
                     <div style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 20px;">
                         <div class="artifact-card" onclick="window.open('https://docs.google.com/document/d/1sUIkWhJcTlou1YsOMgEulXf6WRRQZM6ekNtj786dIYY/edit?tab=t.b7pi9sgq6fom','_blank')">
@@ -942,7 +942,7 @@ Before finalizing, ensure:
 
     <footer>
         <strong>NYC 311 Chat Assistant Project Wiki 2026</strong>
-        <span class="version">v2.13.0</span>
+        <span class="version">v2.14.0</span>
         <strong>Made by Opencivic.tech Team</strong>
     </footer>
 
