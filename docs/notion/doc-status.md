@@ -15,24 +15,24 @@ Tracks every Google Doc in scope for the Google Docs to Notion conversion ([spec
 | 5 | DESIGN: VUI Principles - Global Defaults | VUI Foundations | 3 | Google Doc | 2026-06-06 | Wiki maintainer | P2 | Staged (unreviewed) | Drive export ends mid-sentence and the last section (Turntaking) is empty; check the original. |
 | 6 | CONTENT: nyc311_dialogue_defaults.docx | Dialogue Presets | 3 | Word file in Drive | 2026-03-18 | Wiki maintainer | P2 | Staged (unreviewed) | Converted from the original .docx. |
 
-## Rest of Wiki Files (phase P3)
+## Rest of Wiki Files (parked for the next phase)
 
 | # | Doc (Drive title) | Site label | Module | Type | Drive modified | Owner | Phase | Status | Notes |
 |---|---|---|---|---|---|---|---|---|---|
-| 7 | Use Cases - Implementation FAQ's | none | none | Google Doc | 2026-05-30 | Wiki maintainer | P3 | Not started | Not linked from the site yet. |
-| 8 | Copy of RESEARCH: 311 NYC Chatbot by SS | none | none | Google Doc | 2026-11-11 | Wiki maintainer | P3 | Not started | Duplicate of #1. Skip unless it differs. |
+| 7 | Use Cases - Implementation FAQ's | none | none | Google Doc | 2026-05-30 | Wiki maintainer | Next phase | Parked | Short pasted AI chat about a small language model using NYC Open Data; ends with an unanswered offer to draft a tool manifest. Not linked from the site, no clear owner, mentions an unrelated project. Revisit in the next phase. |
+| 8 | Copy of RESEARCH: 311 NYC Chatbot by SS | none | none | Google Doc | 2026-11-11 | Wiki maintainer | Next phase | Parked (skip) | Older duplicate of #1. Only two lines differ, both typos already fixed in #1. Leave in Drive; convert only if it turns out to hold content #1 lacks. |
 
 ## Linked, not converted in v1 (Module 4 Drive folders)
 
 | Folder | Site label | Status | Notes |
 |---|---|---|---|
-| Exercise Files | Exercise Files | Linked only | Open question 5 in the spec: convert in P3? |
+| Exercise Files | Exercise Files | Linked only | Open question 5 in the spec: convert in the next phase? |
 | Presentation | Presentation | Linked only | Same. |
 | Voiceflow Assets | Voiceflow Assets | Linked only | Same. Also holds doc #2. |
 
 ## Summary
 
-- 8 docs in scope: 6 in P1/P2 (Modules 3 and 4), 2 in P3.
+- 8 docs in scope: 6 in P1/P2 (Modules 3 and 4), 2 parked for the next phase (#7, #8; see section 5a of the spec).
 - All 6 Module 3 and 4 docs staged as markdown in `assets/` (RESEARCH split into 5 tab files); 0 converted to Notion yet, 0 in owner review, 0 archived.
 - 2 staged docs have Drive exports that end mid-sentence (#3, #5): check the originals.
 - 1 doc is owned by a teammate (#1); 2 site labels do not match their Drive titles (#2, #4).

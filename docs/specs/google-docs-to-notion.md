@@ -27,8 +27,8 @@ Drive folder: "Wiki Files" (`1--3mfDQwhs1NqCE0BuradVMrWq2mFS1o`). Owners are sho
 | 4 | KB: CONTENT: Voice and Tone Guide.docx (`1xApoipUDEbZA7-5NDC00BRwinqYyUKZx`, uploaded Word file in a subfolder), linked on the site as "Content Style Guide" | Module 3: Content Style Guide | Wiki maintainer | 2026-03-17 | P2 |
 | 5 | DESIGN: VUI Principles - Global Defaults (`1xc3tM5BG5G-O0zDMMd7d0xwZs51T148yzpuCr-DzJLI`) | Module 3: VUI Foundations | Wiki maintainer | 2026-06-06 | P2 |
 | 6 | CONTENT: nyc311_dialogue_defaults.docx (`1CB0rmsP8_KbW_xn0MQFzgKnN-g0zJHJ0`, uploaded Word file) | Module 3: Dialogue Presets | Wiki maintainer | 2026-03-18 | P2 |
-| 7 | Use Cases - Implementation FAQ's (`1WHcDcgMWvxcaFfPBMMTkcV65IiT5-5blUGiApGcELIY`) | none yet | Wiki maintainer | 2026-05-30 | P3 |
-| 8 | Copy of RESEARCH: 311 NYC Chatbot by SS (`1z5YRXUBEC7vnxY6kIiv3g4IJHHQJ0M-MY3Zu76iwPEo`) | none (duplicate of #1) | Wiki maintainer | 2026-11-11 | P3, skip unless it differs from #1 |
+| 7 | Use Cases - Implementation FAQ's (`1WHcDcgMWvxcaFfPBMMTkcV65IiT5-5blUGiApGcELIY`) | none yet | Wiki maintainer | 2026-05-30 | Parked (next phase) |
+| 8 | Copy of RESEARCH: 311 NYC Chatbot by SS (`1z5YRXUBEC7vnxY6kIiv3g4IJHHQJ0M-MY3Zu76iwPEo`) | none (duplicate of #1) | Wiki maintainer | 2026-11-11 | Parked (skip: older duplicate of #1) |
 
 Site labels and Drive titles differ for rows 2 and 4; the owner confirms the mapping at conversion. The current status of every row is tracked in `docs/notion/doc-status.md` and mirrored in a Notion page.
 
@@ -61,8 +61,19 @@ Site labels and Drive titles differ for rows 2 and 4; the owner confirms the map
 
 - **P1 pilot:** row 1 (hardest: tabs, tables, long). Done when the fidelity check passes and the owner has looked at the page.
 - **P2:** rows 2 to 6, the Module 3 and 4 docs.
-- **P3:** rows 7 and 8 and anything else in the folder.
+- **Next phase (parked):** rows 7 and 8 are parked, not in scope for P1 or P2. See section 5a.
 - Each doc is converted as a **copy**. The Google Doc is only marked "Archived" in the Wiki Sync row after its owner confirms. Nothing in Drive is changed or deleted.
+
+### 5a. Parked items (next phase)
+
+Decided 2026-12-10: skip both docs for now and revisit in the next phase.
+
+| # | Doc | Why parked | Revisit when |
+|---|---|---|---|
+| 7 | Use Cases - Implementation FAQ's (`1WHcDcgMWvxcaFfPBMMTkcV65IiT5-5blUGiApGcELIY`) | A short pasted AI chat about how a small language model could use NYC Open Data (intent routing, dataset mapping, failure modes, a "tool manifest" idea). It ends with an unanswered offer to draft that manifest. Not linked from the site, no clear owner, and it mentions an unrelated project. | The team decides whether it becomes a Module 4 reference page. Confirm an owner first. |
+| 8 | Copy of RESEARCH: 311 NYC Chatbot by SS (`1z5YRXUBEC7vnxY6kIiv3g4IJHHQJ0M-MY3Zu76iwPEo`) | An older duplicate of row 1. A line-by-line check found two differing lines, both typos fixed in the current doc ("Sucess Targets", "311 baskend"). Converting it would only add a duplicate page. | Only if it turns out to hold content row 1 lacks. Otherwise leave it in Drive and never convert it. |
+
+Parked rows get no Notion page, no `assets/` file and no Wiki Sync row until the next phase starts.
 
 ## 6. Maintenance bot
 
@@ -136,4 +147,5 @@ Tags are created by hand; the bot prints the exact command.
 2. **Source of truth after migration.** Default: Notion; Google Docs become read-only archive.
 3. **Teammate-owned docs.** Default: convert a copy, ask the owner before archiving.
 4. **Bot trigger.** Default: manual "run maintenance"; weekly schedule later.
-5. **Module 4 Drive folders** (three): link only in v1, or convert their docs in P3?
+5. **Module 4 Drive folders** (three): link only in v1, or convert their docs in the next phase?
+6. **Parked docs** (rows 7 and 8): does row 7 become a Module 4 reference page, and who owns it? Row 8 stays unconverted unless it differs from row 1.
