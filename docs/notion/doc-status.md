@@ -1,0 +1,38 @@
+# Docs to convert: status
+
+Tracks every Google Doc in scope for the Google Docs to Notion conversion ([spec](../specs/google-docs-to-notion.md)). Mirrored on a Notion page. Last checked against Drive: 2026-12-10.
+
+**Status key:** Not started, Converted, Needs owner review, Synced, Stale, Archived. Nothing has been converted yet, so every doc is "Not started".
+
+## Module 3 and Module 4 (phases P1 and P2)
+
+| # | Doc (Drive title) | Site label | Module | Type | Drive modified | Owner | Phase | Status | Notes |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | RESEARCH: 311 NYC Chatbot by SS | Desk Research; Sample Dialogue | 4 | Google Doc, 5 tabs | 2026-12-10 | Teammate (SS) | P1 pilot | Not started | Two site cards point to tabs of this one doc. Owner is a teammate; convert a copy and ask before archiving. Edited today, so re-check before sync. |
+| 2 | Voiceflow Manifest: Instructions + Globals | Bot Persona | 4 | Google Doc | 2026-03-20 | Wiki maintainer | P2 | Not started | Site label and Drive title differ; confirm this is the intended Bot Persona doc. Lives in the Voiceflow Assets folder. |
+| 3 | DEFINE: Design Canvas | Design Canvas Prompts | 4 | Google Doc | 2026-06-05 | Wiki maintainer | P2 | Not started | |
+| 4 | KB: CONTENT: Voice and Tone Guide.docx | Content Style Guide | 3 | Word file in Drive | 2026-03-17 | Wiki maintainer | P2 | Not started | Site label and Drive title differ. Word file, so structure may need owner review. In a subfolder. |
+| 5 | DESIGN: VUI Principles - Global Defaults | VUI Foundations | 3 | Google Doc | 2026-06-06 | Wiki maintainer | P2 | Not started | |
+| 6 | CONTENT: nyc311_dialogue_defaults.docx | Dialogue Presets | 3 | Word file in Drive | 2026-03-18 | Wiki maintainer | P2 | Not started | Word file, so structure may need owner review. |
+
+## Rest of Wiki Files (phase P3)
+
+| # | Doc (Drive title) | Site label | Module | Type | Drive modified | Owner | Phase | Status | Notes |
+|---|---|---|---|---|---|---|---|---|---|
+| 7 | Use Cases - Implementation FAQ's | none | none | Google Doc | 2026-05-30 | Wiki maintainer | P3 | Not started | Not linked from the site yet. |
+| 8 | Copy of RESEARCH: 311 NYC Chatbot by SS | none | none | Google Doc | 2026-11-11 | Wiki maintainer | P3 | Not started | Duplicate of #1. Skip unless it differs. |
+
+## Linked, not converted in v1 (Module 4 Drive folders)
+
+| Folder | Site label | Status | Notes |
+|---|---|---|---|
+| Exercise Files | Exercise Files | Linked only | Open question 5 in the spec: convert in P3? |
+| Presentation | Presentation | Linked only | Same. |
+| Voiceflow Assets | Voiceflow Assets | Linked only | Same. Also holds doc #2. |
+
+## Summary
+
+- 8 docs in scope: 6 in P1/P2 (Modules 3 and 4), 2 in P3.
+- 0 converted, 0 in review, 0 archived.
+- 2 docs are Word files and need a structure check; 1 doc is owned by a teammate.
+- 2 site labels do not match their Drive titles (#2, #4); to confirm.

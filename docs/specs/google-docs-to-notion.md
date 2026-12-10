@@ -22,15 +22,15 @@ Drive folder: "Wiki Files" (`1--3mfDQwhs1NqCE0BuradVMrWq2mFS1o`). Owners are sho
 | # | Source doc (Drive id) | Site section | Owner | Last modified (Drive) | Phase |
 |---|---|---|---|---|---|
 | 1 | RESEARCH: 311 NYC Chatbot by SS (`1sUIkWhJcTlou1YsOMgEulXf6WRRQZM6ekNtj786dIYY`), tabs: Project Brief, Research & Foundations, Bot Persona, Dialogue Flow & Workflow, Activity | Module 4: Desk Research, Sample Dialogue (and Module 1: Desk Research tab summary) | Other (teammate "SS") | 2026-12-10 | P1 pilot |
-| 2 | Bot Persona (`1Ws5FUxBd_U7CAEmCCLpgesM6MZYOeWKnQTDslB8fSvg`) | Module 4: Bot Persona | TBD at P2 | TBD at P2 | P2 |
+| 2 | Voiceflow Manifest: Instructions + Globals (`1Ws5FUxBd_U7CAEmCCLpgesM6MZYOeWKnQTDslB8fSvg`), linked on the site as "Bot Persona"; lives in the Voiceflow Assets folder | Module 4: Bot Persona | Wiki maintainer | 2026-03-20 | P2 |
 | 3 | DEFINE: Design Canvas (`15qW9F3bwUZaOoyhmhcbqBkVyUqxuWK4_t4w8FxN9jyM`) | Module 4: Design Canvas Prompts | Wiki maintainer | 2026-06-05 | P2 |
-| 4 | Content Style Guide (`1xApoipUDEbZA7-5NDC00BRwinqYyUKZx`) | Module 3: Content Style Guide | TBD at P2 | TBD at P2 | P2 |
+| 4 | KB: CONTENT: Voice and Tone Guide.docx (`1xApoipUDEbZA7-5NDC00BRwinqYyUKZx`, uploaded Word file in a subfolder), linked on the site as "Content Style Guide" | Module 3: Content Style Guide | Wiki maintainer | 2026-03-17 | P2 |
 | 5 | DESIGN: VUI Principles - Global Defaults (`1xc3tM5BG5G-O0zDMMd7d0xwZs51T148yzpuCr-DzJLI`) | Module 3: VUI Foundations | Wiki maintainer | 2026-06-06 | P2 |
 | 6 | CONTENT: nyc311_dialogue_defaults.docx (`1CB0rmsP8_KbW_xn0MQFzgKnN-g0zJHJ0`, uploaded Word file) | Module 3: Dialogue Presets | Wiki maintainer | 2026-03-18 | P2 |
-| 7 | Use Cases - Implementation FAQ's | none yet | TBD at P3 | TBD at P3 | P3 |
+| 7 | Use Cases - Implementation FAQ's (`1WHcDcgMWvxcaFfPBMMTkcV65IiT5-5blUGiApGcELIY`) | none yet | Wiki maintainer | 2026-05-30 | P3 |
 | 8 | Copy of RESEARCH: 311 NYC Chatbot by SS (`1z5YRXUBEC7vnxY6kIiv3g4IJHHQJ0M-MY3Zu76iwPEo`) | none (duplicate of #1) | Wiki maintainer | 2026-11-11 | P3, skip unless it differs from #1 |
 
-Rows marked TBD are filled in from the Drive listing at the start of the phase and checked into `docs/notion/manifest.json`. The "TBD at P2" ids and links come from the Module 3 and 4 links in `index.html`.
+Site labels and Drive titles differ for rows 2 and 4; the owner confirms the mapping at conversion. The current status of every row is tracked in `docs/notion/doc-status.md` and mirrored in a Notion page.
 
 ## 3. Notion structure
 
