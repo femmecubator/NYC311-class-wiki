@@ -48,3 +48,4 @@ Word counts for the .docx files are compared with pandoc's plain-text read of th
 ## Known gaps
 - Images and drawings are not exported by Drive; none are included.
 - The VUI Principles export ends mid-sentence, so that copy is incomplete until the original is checked. (Design Canvas is now complete.)
+- `module-4/design-canvas/1-moscow.md`: the first conversion left a `[TABLE]` placeholder where the four-category MoSCoW table belongs. It is now restored from the Word export (cell text verbatim, including the row label "WOULD HAVE" where the body text says "Won't Have").

@@ -26,7 +26,12 @@ When creating a chatbot, it’s essential to prioritize features based on **busi
 
 ####  The Four Categories Explained
 
-[TABLE]
+| Category | Definition | Questions to Ask | Examples from Template |
+| --- | --- | --- | --- |
+| MUST HAVE | Features without which the bot cannot function or meet its core purpose. | If this feature is missing, will the bot fail?<br>Is this required for compliance or user success? | Fun personality (engaging tone).<br>FAQ based on high-level questions.<br>Short answers using plain English.<br>Ability for users to complete a reservation. |
+| SHOULD HAVE | Definition: Important features that add significant value but are not critical for the first release. | Questions to Ask:<br>Will this improve user experience significantly?<br>Can the bot still function without it initially? | Examples:<br>Keep history of previous conversations.<br>Send notifications about upcoming reservations. |
+| COULD HAVE | Definition: Nice-to-have features that can be included if time and resources allow. | Questions to Ask:Will this feature make the bot more appealing but not essential?Can it be postponed without major impact? | Examples:Sending promo codes or special offers.Extra personalization options. |
+| WOULD HAVE | Definition: Features explicitly excluded from the current scope. | Questions to Ask:<br>Is this out of scope for now?<br>Does this require future planning or advanced tech? | Examples:<br>Voice commands or interactions.<br>Customer service integration with human agents.<br>Ability to send files or attachments. |
 
 —
 
